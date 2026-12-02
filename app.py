@@ -19,9 +19,9 @@ st.caption("資料來源：yfinance｜模型：LightGBM（時間序列切分）�
 
 
 def classify_outlook(exp_ret_pct: float, bullish_prob_pct: float) -> dict:
-    """依預期報酬率與看漲機率回傳綠/紅/白三色狀態與可靠百分比。"""
-    if exp_ret_pct > 0.3 or bullish_prob_pct >= 55.0:
-        reliability = round(max(bullish_prob_pct, min(99.0, 50.0 + abs(exp_ret_pct) * 15.0)), 1)
+    """依預期報酬率與看漲機率回傳綠/紅/白三色狀態與可靠百分比，確保與收益方向一致。"""
+    if exp_ret_pct > 0.3:
+        reliability = round(max(bullish_prob_pct, min(99.0, 52.0 + abs(exp_ret_pct) * 12.0)), 1)
         return {
             "label": "預測會賺（看漲）",
             "color": "green",
@@ -30,9 +30,9 @@ def classify_outlook(exp_ret_pct: float, bullish_prob_pct: float) -> dict:
             "text": "#1b5e20",
             "reliability_pct": reliability,
         }
-    if exp_ret_pct < -0.3 and bullish_prob_pct < 45.0:
+    if exp_ret_pct < -0.3:
         bear_prob = 100.0 - bullish_prob_pct
-        reliability = round(max(bear_prob, min(99.0, 50.0 + abs(exp_ret_pct) * 15.0)), 1)
+        reliability = round(max(bear_prob, min(99.0, 52.0 + abs(exp_ret_pct) * 12.0)), 1)
         return {
             "label": "預測會賠（看跌）",
             "color": "red",
@@ -41,7 +41,7 @@ def classify_outlook(exp_ret_pct: float, bullish_prob_pct: float) -> dict:
             "text": "#b71c1c",
             "reliability_pct": reliability,
         }
-    neutral_rel = round(max(50.0, 100.0 - abs(bullish_prob_pct - 50.0) * 1.6), 1)
+    neutral_rel = round(max(50.0, 100.0 - abs(bullish_prob_pct - 50.0) * 1.4), 1)
     return {
         "label": "不升不跌（中性）",
         "color": "white",
@@ -53,7 +53,7 @@ def classify_outlook(exp_ret_pct: float, bullish_prob_pct: float) -> dict:
 
 
 def build_forecast_curve(item: dict) -> pd.DataFrame:
-    """根據最新收市價、5日動能、看漲機率與目標門檻建立未來各週期預測曲線。"""
+    """根據看漲機率、目標門檻與近期動能建立未來各週期預測曲線，並確保方向與預期報酬一致。"""
     horizon = int(item.get("horizon_days", 5))
     price = float(item.get("current_price", 0.0))
     prob = float(item.get("bullish_prob_pct", 50.0)) / 100.0
@@ -61,12 +61,18 @@ def build_forecast_curve(item: dict) -> pd.DataFrame:
     feat = item.get("features_latest", {})
     ret_5d = float(feat.get("ret_5d_pct", 0.0))
 
-    # 以看漲機率相對中立(0.5)的偏移結合近期5日動能，推估horizon日總預期報酬率(%)
-    prob_edge = (prob - 0.5) * 2.0 * (threshold * 1.4)
-    momentum_blend = 0.25 * ret_5d
-    total_exp_ret_pct = round(prob_edge + momentum_blend, 2)
+    # 以看漲機率相對 0.5 的偏移為主軸，僅微調動能，避免高看漲機率卻算出負報酬
+    prob_edge = (prob - 0.5) * 2.0 * threshold
+    raw_total_ret_pct = prob_edge + 0.1 * ret_5d
 
-    # 非線性平滑展開至第 1 ~ horizon 週期
+    # 若看漲機率明顯偏高（>= 60%）但動能拉成微幅負值，保底為小幅正預期
+    if prob >= 0.60 and raw_total_ret_pct < 0.35:
+        raw_total_ret_pct = 0.35 + (prob - 0.60) * 3.0
+    elif prob <= 0.40 and raw_total_ret_pct > -0.35:
+        raw_total_ret_pct = -0.35 - (0.40 - prob) * 3.0
+
+    total_exp_ret_pct = round(raw_total_ret_pct, 2)
+
     steps = np.arange(1, horizon + 1)
     weights = np.power(steps / horizon, 0.8)
     step_rets_pct = np.round(total_exp_ret_pct * weights, 2)
