@@ -2,7 +2,7 @@
   {
     "ticker": "SPY",
     "as_of_date": "2026-12-11",
-    "updated_at_utc": "2026-12-11 22:59:08",
+    "updated_at_utc": "2026-12-12 22:55:46",
     "current_price": 705.29,
     "horizon_days": 5,
     "target_threshold_pct": 1.5,
@@ -30,7 +30,7 @@
   {
     "ticker": "QQQ",
     "as_of_date": "2026-12-11",
-    "updated_at_utc": "2026-12-11 22:59:08",
+    "updated_at_utc": "2026-12-12 22:55:47",
     "current_price": 640.57,
     "horizon_days": 5,
     "target_threshold_pct": 1.5,
@@ -58,7 +58,7 @@
   {
     "ticker": "NVDA",
     "as_of_date": "2026-12-11",
-    "updated_at_utc": "2026-12-11 22:59:08",
+    "updated_at_utc": "2026-12-12 22:55:47",
     "current_price": 127.53,
     "horizon_days": 5,
     "target_threshold_pct": 1.5,
@@ -86,7 +86,7 @@
   {
     "ticker": "AAPL",
     "as_of_date": "2026-12-11",
-    "updated_at_utc": "2026-12-11 22:59:09",
+    "updated_at_utc": "2026-12-12 22:55:47",
     "current_price": 338.65,
     "horizon_days": 5,
     "target_threshold_pct": 1.5,
