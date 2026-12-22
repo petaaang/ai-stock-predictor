@@ -1,114 +1,114 @@
 [
   {
     "ticker": "SPY",
-    "as_of_date": "2026-12-18",
-    "updated_at_utc": "2026-12-19 22:22:27",
-    "current_price": 727.39,
+    "as_of_date": "2026-12-22",
+    "updated_at_utc": "2026-12-22 22:30:58",
+    "current_price": 728.7,
     "horizon_days": 5,
     "target_threshold_pct": 1.5,
-    "bullish_prob_pct": 35.49,
+    "bullish_prob_pct": 24.52,
     "signal": "中性觀望 / 維持定投節奏",
     "features_latest": {
-      "ret_1d_pct": 1.48,
-      "ret_5d_pct": 3.47,
-      "ma20_gap_pct": 1.61,
-      "ma20_ma60_ratio_pct": -3.82,
-      "vol_20d_ann_pct": 30.12,
-      "drawdown_60d_pct": -6.33,
-      "rsi_14": 48.6
+      "ret_1d_pct": -0.38,
+      "ret_5d_pct": 6.17,
+      "ma20_gap_pct": 1.42,
+      "ma20_ma60_ratio_pct": -3.31,
+      "vol_20d_ann_pct": 21.11,
+      "drawdown_60d_pct": -6.16,
+      "rsi_14": 46.5
     },
     "backtest_metrics": {
-      "test_precision_pct": 100.0,
+      "test_precision_pct": 0.0,
       "prob_threshold": 0.55,
-      "test_trades": 1,
-      "signal_win_rate_pct": 100.0,
-      "strategy_cum_return_pct": 4.31,
-      "buy_hold_cum_return_pct": 1.76,
-      "excess_return_pct": 2.55
+      "test_trades": 0,
+      "signal_win_rate_pct": 0.0,
+      "strategy_cum_return_pct": 0.0,
+      "buy_hold_cum_return_pct": 6.31,
+      "excess_return_pct": -6.31
     }
   },
   {
     "ticker": "QQQ",
-    "as_of_date": "2026-12-18",
-    "updated_at_utc": "2026-12-19 22:22:27",
-    "current_price": 677.9,
+    "as_of_date": "2026-12-22",
+    "updated_at_utc": "2026-12-22 22:30:59",
+    "current_price": 669.19,
     "horizon_days": 5,
     "target_threshold_pct": 1.5,
-    "bullish_prob_pct": 20.26,
+    "bullish_prob_pct": 30.6,
     "signal": "中性觀望 / 維持定投節奏",
     "features_latest": {
-      "ret_1d_pct": 1.57,
-      "ret_5d_pct": 5.83,
-      "ma20_gap_pct": 4.56,
-      "ma20_ma60_ratio_pct": -5.99,
-      "vol_20d_ann_pct": 44.31,
-      "drawdown_60d_pct": -10.76,
-      "rsi_14": 56.4
+      "ret_1d_pct": -1.3,
+      "ret_5d_pct": 7.0,
+      "ma20_gap_pct": 2.68,
+      "ma20_ma60_ratio_pct": -5.03,
+      "vol_20d_ann_pct": 30.4,
+      "drawdown_60d_pct": -11.76,
+      "rsi_14": 51.4
     },
     "backtest_metrics": {
-      "test_precision_pct": 37.93,
+      "test_precision_pct": 40.0,
       "prob_threshold": 0.55,
-      "test_trades": 6,
-      "signal_win_rate_pct": 50.0,
-      "strategy_cum_return_pct": 9.58,
-      "buy_hold_cum_return_pct": 2.34,
-      "excess_return_pct": 7.24
+      "test_trades": 4,
+      "signal_win_rate_pct": 75.0,
+      "strategy_cum_return_pct": 14.55,
+      "buy_hold_cum_return_pct": 9.11,
+      "excess_return_pct": 5.44
     }
   },
   {
     "ticker": "NVDA",
-    "as_of_date": "2026-12-18",
-    "updated_at_utc": "2026-12-19 22:22:27",
-    "current_price": 141.22,
+    "as_of_date": "2026-12-22",
+    "updated_at_utc": "2026-12-22 22:30:59",
+    "current_price": 134.93,
     "horizon_days": 5,
     "target_threshold_pct": 1.5,
-    "bullish_prob_pct": 70.33,
+    "bullish_prob_pct": 51.4,
     "signal": "高波動或深度回撤 / 控制倉位",
     "features_latest": {
-      "ret_1d_pct": 2.5,
-      "ret_5d_pct": 10.73,
-      "ma20_gap_pct": 1.37,
-      "ma20_ma60_ratio_pct": -24.1,
-      "vol_20d_ann_pct": 144.1,
-      "drawdown_60d_pct": -40.88,
-      "rsi_14": 42.4
+      "ret_1d_pct": -4.6,
+      "ret_5d_pct": 13.18,
+      "ma20_gap_pct": -2.66,
+      "ma20_ma60_ratio_pct": -23.24,
+      "vol_20d_ann_pct": 71.36,
+      "drawdown_60d_pct": -43.51,
+      "rsi_14": 38.2
     },
     "backtest_metrics": {
-      "test_precision_pct": 41.33,
+      "test_precision_pct": 41.89,
       "prob_threshold": 0.55,
       "test_trades": 15,
-      "signal_win_rate_pct": 40.0,
-      "strategy_cum_return_pct": -21.7,
-      "buy_hold_cum_return_pct": -35.82,
-      "excess_return_pct": 14.12
+      "signal_win_rate_pct": 60.0,
+      "strategy_cum_return_pct": -5.79,
+      "buy_hold_cum_return_pct": -24.28,
+      "excess_return_pct": 18.49
     }
   },
   {
     "ticker": "AAPL",
-    "as_of_date": "2026-12-18",
-    "updated_at_utc": "2026-12-19 22:22:28",
-    "current_price": 337.76,
+    "as_of_date": "2026-12-22",
+    "updated_at_utc": "2026-12-22 22:30:59",
+    "current_price": 341.54,
     "horizon_days": 5,
     "target_threshold_pct": 1.5,
-    "bullish_prob_pct": 32.91,
+    "bullish_prob_pct": 40.03,
     "signal": "中性觀望 / 維持定投節奏",
     "features_latest": {
-      "ret_1d_pct": 2.75,
-      "ret_5d_pct": -0.26,
-      "ma20_gap_pct": -2.07,
-      "ma20_ma60_ratio_pct": 0.38,
-      "vol_20d_ann_pct": 23.04,
-      "drawdown_60d_pct": -5.8,
-      "rsi_14": 35.2
+      "ret_1d_pct": -0.14,
+      "ret_5d_pct": 4.23,
+      "ma20_gap_pct": -0.86,
+      "ma20_ma60_ratio_pct": 0.24,
+      "vol_20d_ann_pct": 21.44,
+      "drawdown_60d_pct": -4.74,
+      "rsi_14": 41.7
     },
     "backtest_metrics": {
-      "test_precision_pct": 100.0,
+      "test_precision_pct": 50.0,
       "prob_threshold": 0.55,
-      "test_trades": 1,
-      "signal_win_rate_pct": 100.0,
-      "strategy_cum_return_pct": 12.17,
-      "buy_hold_cum_return_pct": 20.95,
-      "excess_return_pct": -8.78
+      "test_trades": 0,
+      "signal_win_rate_pct": 0.0,
+      "strategy_cum_return_pct": 0.0,
+      "buy_hold_cum_return_pct": 29.19,
+      "excess_return_pct": -29.19
     }
   }
 ]
